@@ -78,6 +78,26 @@
         "typescript"
       ],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "Hold TypeScript 7 for riverdell-vision. It lints with ESLint, and typescript-eslint 8.71 refuses to load on TS 7, so `pnpm lint` crashes. Remove this rule when typescript-eslint supports TS 7 (typescript-eslint issue 10940).",
+      "matchRepositories": [
+        "iserlabs/riverdell-vision"
+      ],
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
+    },
+    {
+      "description": "Hold hono 5 for bodhicitta-sangha. hono is only a security-floor override there, under packages that ask for hono 4; 5 is ESM-only and moves the runtime adapters out. Remove this rule when those packages move to hono 5.",
+      "matchRepositories": [
+        "iserlabs/bodhicitta-sangha"
+      ],
+      "matchPackageNames": [
+        "hono"
+      ],
+      "allowedVersions": "<5"
     }
   ],
   "vulnerabilityAlerts": {
