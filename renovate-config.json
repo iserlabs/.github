@@ -98,6 +98,31 @@
         "hono"
       ],
       "allowedVersions": "<5"
+    },
+    {
+      "description": "Never propose a major for an override. Overrides here are security floors under packages that ask for the older major, so the next major breaks those parents instead of patching them (cross-spawn 8, js-yaml 5, nanoid 6, brace-expansion 5). Raise one by hand when its parents move. zod and other direct dependencies still get their major PR from the dependency entry.",
+      "matchDepTypes": [
+        "overrides",
+        "resolutions",
+        "pnpm.overrides",
+        "pnpm-workspace.overrides"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Hold Playwright at 1.64.1 for client-90-north. Its CI runs on a self-hosted runner whose browsers are installed by hand for that version. Remove this rule after installing newer browsers there.",
+      "matchRepositories": [
+        "iserlabs/client-90-north"
+      ],
+      "matchPackageNames": [
+        "playwright",
+        "playwright-core",
+        "@playwright/test"
+      ],
+      "allowedVersions": "<=1.64.1"
     }
   ],
   "vulnerabilityAlerts": {
